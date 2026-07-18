@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2B5C73">
+<title>Azulejo — Spaans woordjes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul: #2B5C73;
+    --azul-deep: #142B33;
+    --ochre: #E4A73B;
+    --terracotta: #C1502E;
+    --verde: #5C8768;
+    --paper: #EAF0EE;
+    --paper-2: #DCE6E2;
+    --ink: #17262B;
+    --card: #FFFFFF;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html{ -webkit-text-size-adjust: 100%; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 16px;
+    padding-top: max(32px, env(safe-area-inset-top));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    touch-action: manipulation;
+  }
+  .wrap{
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .tilebar{
+    height: 8px;
+    width: 100%;
+    background: repeating-linear-gradient(90deg,
+      var(--azul) 0 20px,
+      var(--ochre) 20px 26px,
+      var(--terracotta) 26px 30px,
+      var(--azul) 30px 40px);
+    border-radius: 6px;
+    margin-bottom: 22px;
+    opacity: 0.85;
+  }
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: -0.01em;
+    color: var(--azul-deep);
+    margin: 0 0 2px 0;
+  }
+  .subtitle{
+    font-size: 13px;
+    color: var(--azul);
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+  }
+  .card{
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 1px 2px rgba(20,43,51,0.06), 0 8px 24px rgba(20,43,51,0.07);
+    margin-bottom: 16px;
+  }
+  .stats-row{
+    display:flex;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat{
+    flex:1;
+    background: var(--card);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(20,43,51,0.06);
+  }
+  .stat .num{
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--azul-deep);
+  }
+  .stat .lbl{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6B8189;
+  }
+  button{
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: transform 0.08s ease, opacity 0.15s ease;
+    min-height: 48px;
+  }
+  button:active{ transform: scale(0.97); }
+  button:focus-visible{ outline: 3px solid var(--ochre); outline-offset: 2px; }
+  .btn-primary{ background: var(--azul); color: white; width:100%; }
+  .btn-primary:hover{ background: var(--azul-deep); }
+  .btn-primary:disabled{ background:#B7C4C6; cursor:not-allowed; }
+  .btn-secondary{ background: var(--paper-2); color: var(--azul-deep); width:100%; }
+  .btn-secondary:hover{ background: #CBD9D4; }
+  .btn-ghost{ background: transparent; color: var(--azul); text-decoration: underline; padding: 8px; font-size: 13px; }
+  .menu-buttons{ display:flex; flex-direction:column; gap: 10px; }
+  .stamp{
+    display:inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--azul);
+    border: 1.5px solid var(--azul);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+    transform: rotate(-1.5deg);
+  }
+  .prompt-word{
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--azul-deep);
+    line-height: 1.15;
+    margin-bottom: 26px;
+    min-height: 48px;
+  }
+  input[type="text"]{
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--paper-2);
+    background: var(--paper);
+    color: var(--ink);
+    margin-bottom: 14px;
+    min-height: 48px;
+  }
+  input[type="text"]:focus{
+    outline: none;
+    border-color: var(--azul);
+  }
+  textarea{
+    width: 100%;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--paper-2);
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 120px;
+    resize: vertical;
+    margin-bottom: 10px;
+  }
+  textarea:focus{ outline:none; border-color: var(--azul); }
+  .feedback{
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .feedback.correct{ background: #E4EDE3; color: var(--verde); }
+  .feedback.wrong{ background: #F5E3DB; color: var(--terracotta); }
+  .feedback .answer{ font-weight: 400; font-size: 13.5px; margin-top: 4px; color: var(--ink); opacity: 0.75; }
+  .row-inline{ display:flex; gap: 8px; align-items: flex-start; }
+  .row-inline input{ flex: 1; }
+  .btn-add-single{ width: auto; padding: 14px 18px; flex-shrink: 0; }
+  .wordlist{ margin-top: 6px; max-height: 260px; overflow-y: auto; }
+  .wordrow{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--paper-2);
+    font-size: 14px;
+  }
+  .wordrow:last-child{ border-bottom: none; }
+  .wordrow .pair{ display:flex; gap: 8px; align-items:baseline; }
+  .wordrow .nl{ color: var(--azul-deep); font-weight: 600; }
+  .wordrow .es{ color: var(--azul); }
+  .wordrow .arrow{ color: #9AAAAE; font-size: 12px; }
+  .wordrow .del{
+    background: none; border:none; color: var(--terracotta);
+    font-size: 18px; cursor:pointer; padding: 2px 8px; font-weight: 400;
+  }
+  .empty{
+    text-align:center;
+    color: #6B8189;
+    font-size: 14px;
+    padding: 20px 0;
+  }
+  .top-nav{ display:flex; justify-content: space-between; align-items:center; margin-bottom: 4px; }
+  .help-text{ font-size: 12.5px; color: #6B8189; margin-bottom: 10px; line-height:1.5; }
+  .hidden{ display:none; }
+
+  @media (max-width: 420px){
+    body{ padding: 20px 12px; }
+    h1{ font-size: 26px; }
+    .card{ padding: 20px; }
+    .prompt-word{ font-size: 32px; margin-bottom: 20px; }
+    .stats-row{ gap: 8px; }
+    .stat{ padding: 12px 10px; }
+    .stat .num{ font-size: 20px; }
+    .row-inline{ flex-direction: column; }
+    .row-inline input{ margin-bottom: 10px; }
+    .row-inline button{ width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tilebar"></div>
+  <h1>Azulejo</h1>
+  <div class="subtitle">NL ⇄ ES · woordjes oefenen</div>
+
+  <!-- HOME -->
+  <div id="screen-home">
+    <div class="stats-row">
+      <div class="stat"><div class="num" id="stat-count">0</div><div class="lbl">Woorden</div></div>
+      <div class="stat"><div class="num" id="stat-accuracy">—</div><div class="lbl">Nauwkeurigheid</div></div>
+      <div class="stat"><div class="num" id="stat-session">0/0</div><div class="lbl">Deze sessie</div></div>
+    </div>
+    <div class="card">
+      <div class="menu-buttons">
+        <button class="btn-primary" id="btn-practice">Oefenen starten</button>
+        <button class="btn-secondary" id="btn-manage">Woorden beheren</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANAGE -->
+  <div id="screen-manage" class="hidden">
+    <div class="top-nav"><button class="btn-ghost" id="btn-back-1">← Terug</button></div>
+    <div class="card">
+      <div class="help-text">Plak woorden, één per regel, in het formaat <strong>nederlands - spaans</strong>. Ook ; of tab werkt als scheidingsteken.</div>
+      <textarea id="bulk-input" placeholder="huis - casa
+lopen - correr
+de tafel - la mesa"></textarea>
+      <button class="btn-primary" id="btn-bulk-add">Toevoegen</button>
+    </div>
+    <div class="card">
+      <div class="help-text" style="margin-bottom:12px;">Los woord toevoegen</div>
+      <div class="row-inline" style="margin-bottom:0;">
+        <input type="text" id="single-nl" placeholder="Nederlands">
+        <input type="text" id="single-es" placeholder="Español">
+        <button class="btn-secondary btn-add-single" id="btn-single-add">+</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="help-text" style="margin-bottom:0;" id="manage-count">0 woorden</div>
+      <div class="wordlist" id="wordlist"></div>
+    </div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div id="screen-practice" class="hidden">
+    <div class="top-nav"><button class="btn-ghost" id="btn-back-2">← Terug</button></div>
+    <div class="card">
+      <div class="stamp" id="direction-stamp">NL → ES</div>
+      <div class="prompt-word" id="prompt-word">—</div>
+      <div id="feedback-area"></div>
+      <input type="text" id="answer-input" placeholder="Typ je vertaling..." autocomplete="off">
+      <button class="btn-primary" id="btn-submit">Controleren</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // Use Claude's artifact storage when available (e.g. previewing in Claude);
+  // otherwise fall back to localStorage so this works as a standalone hosted page too.
+  const storage = (window.storage && typeof window.storage.get === 'function')
+    ? window.storage
+    : {
+        async get(key){
+          const raw = localStorage.getItem(key);
+          if(raw === null) throw new Error('not found');
+          return { key, value: raw };
+        },
+        async set(key, value){
+          localStorage.setItem(key, value);
+          return { key, value };
+        },
+        async delete(key){
+          localStorage.removeItem(key);
+          return { key, deleted: true };
+        },
+        async list(prefix){
+          const keys = Object.keys(localStorage).filter(k => !prefix || k.startsWith(prefix));
+          return { keys };
+        }
+      };
+
+  const STORE_KEY = 'vocab-words';
+  let words = [];
+  let sessionCorrect = 0, sessionTotal = 0;
+  let current = null;
+  let awaitingNext = false;
+
+  function normalize(s){
+    return (s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, ' ');
+  }
+
+  async function loadWords(){
+    try{
+      const res = await storage.get(STORE_KEY, true);
+      words = res ? JSON.parse(res.value) : [];
+    }catch(e){
+      words = [];
+    }
+    renderHome();
+    renderManage();
+  }
+
+  async function saveWords(){
+    try{
+      await storage.set(STORE_KEY, JSON.stringify(words), true);
+    }catch(e){
+      console.error('Storage error', e);
+    }
+  }
+
+  function show(id){
+    ['screen-home','screen-manage','screen-practice'].forEach(s=>{
+      document.getElementById(s).classList.toggle('hidden', s !== id);
+    });
+  }
+
+  function renderHome(){
+    document.getElementById('stat-count').textContent = words.length;
+    const totalAttempts = words.reduce((a,w)=>a+w.correct+w.wrong,0);
+    const totalCorrect = words.reduce((a,w)=>a+w.correct,0);
+    document.getElementById('stat-accuracy').textContent = totalAttempts
+      ? Math.round((totalCorrect/totalAttempts)*100)+'%'
+      : '—';
+    document.getElementById('stat-session').textContent = sessionCorrect+'/'+sessionTotal;
+    document.getElementById('btn-practice').disabled = words.length === 0;
+  }
+
+  function renderManage(){
+    document.getElementById('manage-count').textContent = words.length + ' woord' + (words.length===1?'':'en');
+    const list = document.getElementById('wordlist');
+    list.innerHTML = '';
+    if(words.length === 0){
+      list.innerHTML = '<div class="empty">Nog geen woorden. Voeg er hierboven toe.</div>';
+      return;
+    }
+    words.slice().reverse().forEach(w=>{
+      const row = document.createElement('div');
+      row.className = 'wordrow';
+      row.innerHTML = `<div class="pair"><span class="nl">${escapeHtml(w.nl)}</span><span class="arrow">→</span><span class="es">${escapeHtml(w.es)}</span></div>`;
+      const del = document.createElement('button');
+      del.className = 'del';
+      del.textContent = '×';
+      del.onclick = () => { words = words.filter(x=>x.id!==w.id); saveWords(); renderManage(); renderHome(); };
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+
+  function escapeHtml(s){
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function addWord(nl, es){
+    nl = nl.trim(); es = es.trim();
+    if(!nl || !es) return;
+    words.push({ id: Date.now()+'-'+Math.random().toString(36).slice(2,7), nl, es, correct:0, wrong:0 });
+  }
+
+  function parseBulk(text){
+    const lines = text.split('\n');
+    let added = 0;
+    lines.forEach(line=>{
+      line = line.trim();
+      if(!line) return;
+      let parts;
+      if(line.includes(' - ')) parts = line.split(' - ');
+      else if(line.includes(';')) parts = line.split(';');
+      else if(line.includes('\t')) parts = line.split('\t');
+      else if(line.includes(',')) parts = line.split(',');
+      else if(line.includes('-')) parts = line.split('-');
+      else return;
+      if(parts.length >= 2){
+        addWord(parts[0], parts.slice(1).join(' ').trim());
+        added++;
+      }
+    });
+    return added;
+  }
+
+  function pickWord(){
+    const weights = words.map(w=>{
+      const total = w.correct + w.wrong;
+      let weight = 1 + w.wrong * 2;
+      if(total === 0) weight += 1.5; // slight boost for unseen words
+      return weight;
+    });
+    const sum = weights.reduce((a,b)=>a+b,0);
+    let r = Math.random() * sum;
+    for(let i=0;i<words.length;i++){
+      r -= weights[i];
+      if(r <= 0) return words[i];
+    }
+    return words[words.length-1];
+  }
+
+  function nextQuestion(){
+    awaitingNext = false;
+    const w = pickWord();
+    const direction = Math.random() < 0.5 ? 'nl-es' : 'es-nl';
+    current = { word: w, direction };
+    document.getElementById('direction-stamp').textContent = direction === 'nl-es' ? 'NL → ES' : 'ES → NL';
+    document.getElementById('prompt-word').textContent = direction === 'nl-es' ? w.nl : w.es;
+    document.getElementById('feedback-area').innerHTML = '';
+    const input = document.getElementById('answer-input');
+    input.value = '';
+    input.disabled = false;
+    input.focus();
+    document.getElementById('btn-submit').textContent = 'Controleren';
+  }
+
+  function submitAnswer(){
+    if(!current) return;
+    if(awaitingNext){
+      nextQuestion();
+      return;
+    }
+    const input = document.getElementById('answer-input');
+    const given = input.value;
+    const expected = current.direction === 'nl-es' ? current.word.es : current.word.nl;
+    const isCorrect = normalize(given) === normalize(expected);
+
+    sessionTotal++;
+    if(isCorrect){
+      sessionCorrect++;
+      current.word.correct++;
+    } else {
+      current.word.wrong++;
+    }
+    saveWords();
+    renderHome();
+
+    const area = document.getElementById('feedback-area');
+    if(isCorrect){
+      area.innerHTML = `<div class="feedback correct">¡Correcto! ✓</div>`;
+    } else {
+      area.innerHTML = `<div class="feedback wrong">Niet helemaal.<div class="answer">Juiste antwoord: <strong>${escapeHtml(expected)}</strong></div></div>`;
+    }
+    input.disabled = true;
+    awaitingNext = true;
+    document.getElementById('btn-submit').textContent = 'Volgende woord →';
+    document.getElementById('btn-submit').focus();
+  }
+
+  // Event wiring
+  document.getElementById('btn-practice').onclick = () => { show('screen-practice'); nextQuestion(); };
+  document.getElementById('btn-manage').onclick = () => { show('screen-manage'); };
+  document.getElementById('btn-back-1').onclick = () => { show('screen-home'); renderHome(); };
+  document.getElementById('btn-back-2').onclick = () => { show('screen-home'); renderHome(); };
+
+  document.getElementById('btn-bulk-add').onclick = () => {
+    const ta = document.getElementById('bulk-input');
+    const added = parseBulk(ta.value);
+    if(added > 0){
+      ta.value = '';
+      saveWords();
+      renderManage();
+      renderHome();
+    }
+  };
+
+  document.getElementById('btn-single-add').onclick = () => {
+    const nl = document.getElementById('single-nl');
+    const es = document.getElementById('single-es');
+    if(nl.value.trim() && es.value.trim()){
+      addWord(nl.value, es.value);
+      nl.value = ''; es.value = '';
+      saveWords();
+      renderManage();
+      renderHome();
+      nl.focus();
+    }
+  };
+  [document.getElementById('single-nl'), document.getElementById('single-es')].forEach(el=>{
+    el.addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('btn-single-add').click(); });
+  });
+
+  document.getElementById('btn-submit').onclick = submitAnswer;
+  document.getElementById('answer-input').addEventListener('keydown', e=>{
+    if(e.key === 'Enter') submitAnswer();
+  });
+
+  loadWords();
+})();
+</script>
+</body>
+</html>
