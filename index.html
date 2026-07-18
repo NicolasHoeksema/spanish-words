@@ -448,7 +448,7 @@ de tafel - la mesa"></textarea>
     document.getElementById('feedback-area').innerHTML = '';
     const input = document.getElementById('answer-input');
     input.value = '';
-    input.disabled = false;
+    input.readOnly = false;
     input.focus();
     document.getElementById('btn-submit').textContent = 'Controleren';
   }
@@ -480,10 +480,9 @@ de tafel - la mesa"></textarea>
     } else {
       area.innerHTML = `<div class="feedback wrong">Niet helemaal.<div class="answer">Juiste antwoord: <strong>${escapeHtml(expected)}</strong></div></div>`;
     }
-    input.disabled = true;
+    input.readOnly = true;
     awaitingNext = true;
     document.getElementById('btn-submit').textContent = 'Volgende woord →';
-    document.getElementById('btn-submit').focus();
   }
 
   // Event wiring
